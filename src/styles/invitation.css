@@ -876,6 +876,10 @@
   margin-bottom: 3px;
 }
 
+.venue__dinner {
+  font-weight: 700;
+}
+
 .venue__location {
   font-family: var(--font-body);
   font-size: 1.24rem;

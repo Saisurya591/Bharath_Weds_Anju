@@ -153,7 +153,7 @@ export default function VenueSection() {
 
               <p className="venue__date">18 December 2026</p>
               <p className="venue__time">Muhurtham at 04:38 AM (Early Saturday Morning)</p>
-              <p className="venue__dinner">Dinner from 7 PM onwards</p>
+              <p className="venue__dinner">Dinner on Friday, Dec 18, 2026, from 7 PM onwards.</p>
 
               <div className="venue__rule venue__rule--thin" aria-hidden="true" />
 

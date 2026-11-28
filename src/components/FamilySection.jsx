@@ -115,7 +115,7 @@ export default function FamilySection() {
           <h3 className="family__name">ANJU</h3>
           <p className="family__parents">
             Only daughter of<br />
-            <strong>Sri Puppala Ammi Raja (Raju)</strong><br />
+            <strong>Sri Puppala Ammi Raju (Raja)</strong><br />
             &amp;&nbsp;<strong>Smt. Vani Sudha</strong>
           </p>
         </OrnateArchFrame>
