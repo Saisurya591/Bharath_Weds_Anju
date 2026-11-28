@@ -1,0 +1,1149 @@
+/* ===== ROYAL INVITATION PAGE STYLES ===== */
+
+.invitation-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #240507;
+  animation: fadeIn 0.85s ease-out both;
+  background-image:
+    radial-gradient(ellipse at top center, rgba(212, 175, 55, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom center, rgba(192, 57, 43, 0.22) 0%, transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.05) 0px,
+      rgba(212, 175, 55, 0.05) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.05) 0px,
+      rgba(212, 175, 55, 0.05) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+  color: var(--ivory);
+  padding: var(--space-lg) 12px var(--space-2xl);
+  overflow-x: hidden;
+}
+
+/* --- Falling Petals & Antique Gold Coins Canvas --- */
+.invitation-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* --- Section Container Card with Depth & Scroll Reveal --- */
+.invitation-page .section {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(175deg, #fff9ea 0%, #f9ebd0 52%, #f1dab0 100%);
+  border: 2.5px solid #d4af37;
+  border-radius: 16px;
+  margin-bottom: var(--space-2xl);
+  padding: 58px var(--space-md) var(--space-xl);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.55),
+    0 6px 16px rgba(74, 14, 14, 0.35),
+    inset 0 0 0 4px #fff8e6,
+    inset 0 0 0 6px rgba(184, 148, 46, 0.6);
+  color: var(--maroon-deep);
+  opacity: 0;
+  transform: translateY(38px) scale(0.96);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-page .section.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- Lush Top-Border Garland (Mango Leaves & Marigold/Rose Toranam) --- */
+.section-garland {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  right: -4px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(32, 6, 8, 0.35));
+}
+
+.section-garland__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.garland-tassel {
+  transform-origin: center top;
+  animation: gentleRotate 3.8s ease-in-out infinite;
+}
+
+/* --- Bolder, Multi-Color Section Headings --- */
+.section__title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  letter-spacing: 1.4px;
+  background: linear-gradient(135deg, #6b0810 0%, #c0392b 42%, #b8860b 75%, #5c0a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(212, 175, 55, 0.35));
+}
+
+.section__title .telugu {
+  font-family: var(--font-telugu);
+  font-weight: 700;
+  background: linear-gradient(135deg, #1b5e20 0%, #8b1e1e 55%, #b8860b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ornament-divider {
+  position: relative;
+  height: 24px;
+  margin: var(--space-lg) auto 0;
+  max-width: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ornament-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+}
+
+.ornament-divider::after {
+  content: '✦ ❁ ✦';
+  position: relative;
+  background: #f5e2bc;
+  padding: 0 10px;
+  color: var(--vermilion);
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+}
+
+/* ===== SECTION 1: WELCOME ===== */
+.welcome-section {
+  min-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome__invocation {
+  font-family: var(--font-telugu);
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #8b0000, #c97a16, #8b0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.6px;
+  margin-bottom: var(--space-md);
+}
+
+.welcome__motif {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.welcome__motif .kalasam {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgba(74, 14, 14, 0.32));
+  animation: float 4s ease-in-out infinite;
+}
+
+.kalasam-glow {
+  position: absolute;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.48) 0%, rgba(212, 175, 55, 0.12) 52%, transparent 72%);
+  animation: glowPulse 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Centered 3-line Couple Heading — Playfair Display SC */
+.welcome__heading {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: 'Playfair Display SC', 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.welcome__name {
+  display: block;
+  text-align: center;
+  align-self: center;
+  font-size: 2.2rem;
+  letter-spacing: 5px;
+  background: linear-gradient(135deg, #5e0910 0%, #c0392b 40%, #b8860b 72%, #4a0e0e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(74, 14, 14, 0.3));
+}
+
+.welcome__amp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 170px;
+  align-self: center;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.welcome__amp > span:nth-child(2) {
+  background: linear-gradient(180deg, #d4af37, #8b5a00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome__amp-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #c79a2b, transparent);
+}
+
+/* Single-line Telugu names */
+.welcome__telugu-names {
+  font-family: var(--font-telugu);
+  font-size: clamp(0.55rem, 2.32vw, 0.96rem);
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1.5;
+  white-space: nowrap;
+  max-width: 100%;
+  margin: 0 auto var(--space-md);
+  letter-spacing: -0.01em;
+}
+
+.welcome__date-block {
+  margin-bottom: var(--space-lg);
+  padding: 10px 22px;
+  border-top: 1.5px solid rgba(184, 148, 46, 0.6);
+  border-bottom: 1.5px solid rgba(184, 148, 46, 0.6);
+}
+
+.welcome__date {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  letter-spacing: 1px;
+}
+
+.welcome__muhurtham-time {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--vermilion);
+  margin-top: 2px;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.countdown__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  background: linear-gradient(180deg, #621015 0%, #3a080b 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(42, 6, 8, 0.42), inset 0 1px 0 rgba(255, 232, 154, 0.3);
+}
+
+.countdown__sep {
+  display: none;
+}
+
+.countdown__value {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+.countdown__label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ivory);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.countdown--done {
+  display: block;
+  max-width: 380px;
+  padding: 14px 20px;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  background: #4a0e0e;
+}
+
+.countdown__celebration {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ===== SECTION 2: FAMILY — ORNATE ARCH FRAMES ===== */
+.family-section {
+  text-align: center;
+}
+
+.family__invitation-text {
+  font-family: var(--font-body);
+  font-size: 1.18rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--maroon);
+  max-width: 660px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.7;
+}
+
+.family__cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* Ornate scalloped temple-arch cartouche */
+.family__arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 76px 36px 52px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.family__arch-wrap:hover {
+  transform: translateY(-4px) scale(1.012);
+  filter: drop-shadow(0 12px 28px rgba(139, 90, 0, 0.35));
+}
+
+.family__arch-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 22px rgba(42, 6, 8, 0.42));
+}
+
+.family__arch-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.family__role {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fff8e6;
+  background: linear-gradient(90deg, #6e0e14, #a82820, #6e0e14);
+  padding: 5px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #e6c25a;
+  box-shadow: 0 3px 8px rgba(42, 6, 8, 0.28);
+  margin-bottom: 22px;
+}
+
+.family__name {
+  font-family: 'Playfair Display SC', 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+  background: linear-gradient(135deg, #6b0810 0%, #c0392b 48%, #9b7016 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.family__parents {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--maroon);
+  line-height: 1.6;
+}
+
+.family__parents strong {
+  color: var(--maroon-deep);
+  font-weight: 700;
+}
+
+.family__amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, #c0392b, #b8860b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+/* ===== SECTION 3: MUHURTHAM SCROLL ===== */
+.muhurtham-section {
+  text-align: center;
+}
+
+.muhurtham__title {
+  font-family: var(--font-telugu);
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6b0810 0%, #c0392b 50%, #b8860b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: var(--space-lg);
+}
+
+.muhurtham__scroll {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #f3e0b5 0%, #faeccb 50%, #efd8a5 100%);
+  border-left: 3px solid var(--gold-dark);
+  border-right: 3px solid var(--gold-dark);
+  box-shadow: var(--shadow-md), inset 0 0 36px rgba(139, 105, 20, 0.16);
+  border-radius: 6px;
+}
+
+.muhurtham__scroll-edge {
+  height: 16px;
+  background: linear-gradient(90deg, #7a5610, #fce89a, #d4af37, #fce89a, #7a5610);
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(42, 6, 8, 0.32);
+  margin: 0 -6px;
+}
+
+.muhurtham__content {
+  padding: var(--space-lg) var(--space-md);
+  font-family: var(--font-telugu);
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: var(--maroon-deep);
+}
+
+.muhurtham__content p + p {
+  margin-top: var(--space-md);
+}
+
+.muhurtham__highlight {
+  font-weight: 700;
+  font-size: 1.14rem;
+  color: #8b0000;
+}
+
+/* ===== SHARED ROYAL TABLET FRAME (PRE-WEDDING & VENUE) ===== */
+.royal-tablet {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(155deg, #640c12 0%, #44080d 55%, #2a0407 100%);
+  border: 2px solid #d4af37;
+  border-radius: 22px 22px 14px 14px;
+  padding: 7px;
+  box-shadow:
+    0 14px 28px rgba(42, 6, 8, 0.34),
+    0 4px 12px rgba(139, 90, 0, 0.2),
+    inset 0 1px 0 rgba(255, 240, 175, 0.45);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.royal-tablet:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px rgba(42, 6, 8, 0.4),
+    0 6px 16px rgba(184, 148, 46, 0.28);
+}
+
+.royal-tablet__bevel {
+  position: relative;
+  height: 100%;
+  border: 1.5px solid #f2d478;
+  border-radius: 17px 17px 10px 10px;
+  padding: 7px;
+  background: linear-gradient(165deg, rgba(212, 175, 55, 0.22), rgba(58, 8, 12, 0.38));
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.royal-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.royal-corner--tl { top: 4px; left: 4px; }
+.royal-corner--tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.royal-corner--bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.royal-corner--br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+.royal-tablet__parchment {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed rgba(184, 148, 46, 0.65);
+  border-radius: 12px 12px 7px 7px;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  background: radial-gradient(circle at top center, #fffdf6 0%, #faecd3 64%, #edd4a4 100%);
+  box-shadow: inset 0 0 28px rgba(184, 148, 46, 0.16);
+}
+
+.royal-tablet__crest {
+  display: block;
+  margin: 0 auto var(--space-xs);
+  filter: drop-shadow(0 3px 6px rgba(74, 14, 14, 0.22));
+}
+
+.royal-tablet__tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: #fff8e6;
+  background: linear-gradient(90deg, #6e0e14, #a82820, #6e0e14);
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1.2px solid #e6c25a;
+  box-shadow: 0 2px 6px rgba(42, 6, 8, 0.25);
+  margin-bottom: 14px;
+}
+
+/* ===== SECTION 4: PRE-WEDDING EVENTS ===== */
+.prewedding__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.prewedding__card-title {
+  font-family: 'Playfair Display SC', var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--maroon-deep);
+  text-align: center;
+}
+
+.prewedding__card-title .telugu {
+  font-family: var(--font-telugu);
+  color: #8b1a1a;
+}
+
+.prewedding__rule {
+  width: 72%;
+  max-width: 210px;
+  height: 1.5px;
+  margin: var(--space-sm) auto var(--space-md);
+  background: linear-gradient(90deg, transparent, #c79a2b, transparent);
+}
+
+.prewedding__timeline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.prewedding__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 12px;
+}
+
+.prewedding__event-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #8b1218;
+}
+
+.prewedding__event-date {
+  font-family: var(--font-body);
+  font-size: 1.22rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--maroon-deep);
+}
+
+.prewedding__sep {
+  color: #b8861b;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* ===== SECTION 5: VENUE ===== */
+.venue-section {
+  text-align: center;
+}
+
+.venue__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.venue__crest {
+  display: block;
+  margin: 0 auto var(--space-sm);
+  filter: drop-shadow(0 5px 10px rgba(74, 14, 14, 0.32));
+  animation: float 3.8s ease-in-out infinite;
+}
+
+.venue__card-title {
+  font-family: 'Playfair Display SC', var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--maroon-deep);
+}
+
+.venue__card-title .telugu {
+  font-family: var(--font-telugu);
+  color: #8b1a1a;
+}
+
+.venue__rule {
+  width: 78%;
+  max-width: 260px;
+  height: 1.5px;
+  margin: var(--space-sm) auto var(--space-md);
+  background: linear-gradient(90deg, transparent, #c79a2b, transparent);
+}
+
+.venue__rule--thin {
+  width: 50%;
+  max-width: 160px;
+  margin: var(--space-sm) auto;
+  opacity: 0.65;
+}
+
+.venue__date {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8b1218;
+  margin-bottom: 4px;
+}
+
+.venue__time,
+.venue__dinner {
+  font-family: var(--font-body);
+  font-size: 1.14rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--maroon);
+  margin-bottom: 3px;
+}
+
+.venue__location {
+  font-family: var(--font-body);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  margin-bottom: var(--space-lg);
+}
+
+.venue__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Classical Royal Seal Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  width: 100%;
+  max-width: 248px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn--royal-gold {
+  background: linear-gradient(180deg, #fff2b2 0%, #e4bd4e 52%, #a87616 100%);
+  color: #36070a;
+  border: 1.5px solid #6b0f14;
+  box-shadow:
+    0 4px 12px rgba(42, 6, 8, 0.26),
+    inset 0 0 0 2px rgba(255, 245, 200, 0.55);
+}
+
+.btn--royal-gold:hover,
+.btn--royal-gold:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 16px rgba(139, 90, 0, 0.35),
+    inset 0 0 0 2px rgba(255, 245, 200, 0.7);
+}
+
+.btn--royal-gold:active {
+  transform: translateY(1px);
+}
+
+.btn--royal-maroon {
+  background: linear-gradient(180deg, #7e131b 0%, #52090f 55%, #340407 100%);
+  color: #fce89a;
+  border: 1.5px solid #e4bd4e;
+  box-shadow:
+    0 4px 12px rgba(42, 6, 8, 0.32),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.25);
+}
+
+.btn--royal-maroon:hover,
+.btn--royal-maroon:focus-visible {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  color: #fff7d1;
+  box-shadow:
+    0 6px 16px rgba(42, 6, 8, 0.4),
+    inset 0 0 0 2px rgba(247, 223, 133, 0.42);
+}
+
+.btn--royal-maroon:active {
+  transform: translateY(1px);
+}
+
+/* ===== NEARBY PLACES ===== */
+.nearby__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.nearby__card {
+  background: linear-gradient(145deg, #fffaf0, #f5e6c8);
+  border: 1.5px solid rgba(184, 148, 46, 0.6);
+  border-radius: 10px;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(74, 14, 14, 0.14);
+  transition: transform 0.3s ease;
+}
+
+.nearby__card:hover {
+  transform: translateY(-3px);
+}
+
+.nearby__emoji {
+  font-size: 1.85rem;
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+}
+
+.nearby__name {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  margin-bottom: 6px;
+}
+
+.nearby__desc {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  color: var(--maroon);
+  line-height: 1.5;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--ivory);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.footer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn--share {
+  width: auto;
+  min-width: 240px;
+  background: linear-gradient(180deg, #fce89a 0%, #d4af37 52%, #a67c1e 100%);
+  color: #2b0709;
+  border: 1.5px solid #fff2b2;
+  padding: 14px 30px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  box-shadow:
+    0 5px 0 #6e4e0c,
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-xl);
+}
+
+.btn--share:hover,
+.btn--share:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn--share:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #6e4e0c, 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.footer__blessing {
+  font-family: var(--font-telugu);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.footer__blessing-en {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-pale);
+  margin-bottom: var(--space-lg);
+}
+
+.footer__couple {
+  font-family: 'Playfair Display SC', 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--ivory);
+  margin-bottom: var(--space-sm);
+}
+
+.footer__copy {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(250, 243, 224, 0.65);
+}
+
+/* ===== AMBIENT CORNER GARLANDS & FLORAL BOUQUETS ===== */
+.corner-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.corner-garland {
+  position: fixed;
+  top: -2px;
+  width: 34px;
+  filter: drop-shadow(0 4px 8px rgba(18, 2, 4, 0.55));
+  transform-origin: top center;
+  animation: garlandSway 5.4s ease-in-out infinite;
+  opacity: 0.94;
+}
+
+.corner-garland svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.corner-garland--left {
+  left: 2px;
+}
+
+.corner-garland--right {
+  right: 2px;
+  animation-delay: -2.7s;
+}
+
+.corner-bouquet {
+  position: fixed;
+  bottom: -4px;
+  width: 72px;
+  filter: drop-shadow(0 6px 14px rgba(18, 2, 4, 0.55));
+  opacity: 0.9;
+}
+
+.corner-bouquet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: bottom left;
+  animation: bouquetFloat 6.5s ease-in-out infinite;
+}
+
+.corner-bouquet--left {
+  left: -4px;
+}
+
+.corner-bouquet--right {
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+.corner-bouquet--right svg {
+  animation-delay: -3.2s;
+}
+
+@keyframes garlandSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes bouquetFloat {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.025) rotate(1.2deg);
+  }
+}
+
+/* ===== FLOATING AUDIO TOGGLE ===== */
+.audio-toggle {
+  position: fixed;
+  top: 12px;
+  right: 42px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #6b1a1a, #3a080b);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform var(--transition-fast);
+}
+
+.audio-toggle:hover {
+  transform: scale(1.06);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 768px) {
+  .invitation-page {
+    padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  }
+
+  .invitation-page .section {
+    padding: 68px var(--space-xl) var(--space-2xl);
+  }
+
+  .section__title {
+    font-size: 2rem;
+  }
+
+  .welcome__heading {
+    max-width: 480px;
+  }
+
+  .welcome__name {
+    font-size: 3.2rem;
+    letter-spacing: 7px;
+  }
+
+  .welcome__amp {
+    width: 220px;
+    font-size: 2.3rem;
+  }
+
+  .countdown {
+    max-width: 440px;
+    gap: 12px;
+  }
+
+  .countdown__box {
+    padding: 14px 10px;
+  }
+
+  .countdown__value {
+    font-size: 1.9rem;
+  }
+
+  .family__cards {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .family__arch-wrap {
+    max-width: 330px;
+    min-height: 410px;
+  }
+
+  .family__amp {
+    align-self: center;
+    padding: 0 8px;
+  }
+
+  .corner-garland {
+    width: 48px;
+  }
+
+  .corner-garland--left {
+    left: 12px;
+  }
+
+  .corner-garland--right {
+    right: 12px;
+  }
+
+  .corner-bouquet {
+    width: 112px;
+  }
+
+  .audio-toggle {
+    top: 16px;
+    right: 68px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .prewedding__cards {
+    flex-direction: row;
+  }
+
+  .venue__buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .btn {
+    width: auto;
+  }
+
+  .nearby__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nearby__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome__motif .kalasam,
+  .kalasam-glow,
+  .garland-tassel,
+  .venue__crest,
+  .corner-garland,
+  .corner-bouquet svg {
+    animation: none;
+  }
+
+  .invitation-page .section,
+  .footer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

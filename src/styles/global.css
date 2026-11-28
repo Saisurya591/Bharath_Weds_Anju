@@ -1,0 +1,442 @@
+/* ===== GLOBAL CSS - Telugu Wedding Invitation ===== */
+
+/* --- Custom Properties --- */
+:root {
+  /* Colors */
+  --maroon-deep: #4a0e0e;
+  --maroon: #6b1a1a;
+  --maroon-light: #8b2525;
+  --vermilion: #c0392b;
+  --vermilion-light: #e74c3c;
+  --gold: #d4af37;
+  --gold-dark: #b8942e;
+  --gold-light: #f4d160;
+  --gold-pale: #f0e1a0;
+  --ivory: #faf3e0;
+  --ivory-dark: #f5efe0;
+  --ivory-warm: #fff8ec;
+  --cream: #fdf5e6;
+  --bronze: #8b6914;
+  --temple-stone: #d4c5a9;
+  --temple-dark: #a0916e;
+  --wood-dark: #3e2723;
+  --wood: #5d4037;
+
+  /* Fonts */
+  --font-telugu: 'Noto Serif Telugu', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+  --transition-slow: 0.8s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(74, 14, 14, 0.15);
+  --shadow-md: 0 4px 16px rgba(74, 14, 14, 0.2);
+  --shadow-lg: 0 8px 32px rgba(74, 14, 14, 0.25);
+  --shadow-gold: 0 2px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--maroon-deep);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gold-dark);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--maroon-deep);
+}
+
+.telugu-text {
+  font-family: var(--font-telugu);
+  line-height: 1.8;
+}
+
+/* --- Gold Text Effects --- */
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 25%, var(--gold) 50%, var(--gold-light) 75%, var(--gold-dark) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+.gold-foil {
+  background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  text-shadow: none;
+}
+
+/* --- Section Divider --- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: var(--space-lg) 0;
+  opacity: 0.8;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-divider .lotus {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+}
+
+/* --- Temple Border --- */
+.temple-border {
+  border: 2px solid var(--gold);
+  border-image: repeating-linear-gradient(
+    45deg,
+    var(--gold) 0px,
+    var(--gold) 4px,
+    transparent 4px,
+    transparent 8px,
+    var(--gold-dark) 8px,
+    var(--gold-dark) 12px,
+    transparent 12px,
+    transparent 16px
+  ) 8;
+}
+
+/* --- Button Styles --- */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: transparent;
+  transition: all var(--transition-normal);
+  min-height: 48px;
+  min-width: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 0;
+}
+
+.btn-gold:hover::before,
+.btn-gold:focus-visible::before {
+  opacity: 1;
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  color: var(--maroon-deep);
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-gold-filled {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: var(--maroon-deep);
+  border: none;
+  font-weight: 600;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold-filled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+}
+
+/* --- Card Styles --- */
+.card {
+  background: linear-gradient(135deg, var(--ivory-warm), var(--cream));
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+}
+
+.card-royal {
+  background: linear-gradient(180deg, rgba(74, 14, 14, 0.03), rgba(212, 175, 55, 0.05));
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md), inset 0 0 60px rgba(212, 175, 55, 0.05);
+}
+
+.card-royal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), var(--gold-light), transparent);
+}
+
+.card-royal::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), var(--gold-light), transparent);
+}
+
+/* --- Section Container --- */
+.section {
+  padding: var(--space-2xl) var(--space-md);
+  max-width: 900px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Focus Styles --- */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) translateX(50px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translateY(-5vh) rotateY(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotateY(1440deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+  }
+}
+
+@keyframes gentleRotate {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes flameDance {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  25% { transform: scaleY(1.1) scaleX(0.95); }
+  50% { transform: scaleY(0.95) scaleX(1.05); }
+  75% { transform: scaleY(1.05) scaleX(0.98); }
+}
+
+/* --- Responsive --- */
+@media (min-width: 768px) {
+  .section {
+    padding: var(--space-3xl) var(--space-xl);
+  }
+
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-3xl) var(--space-2xl);
+    max-width: 1000px;
+  }
+
+  h1 { font-size: 3rem; }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    max-width: 1100px;
+  }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gold-text, .gold-foil {
+    animation: none;
+    background-size: 100% auto;
+  }
+
+  .section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

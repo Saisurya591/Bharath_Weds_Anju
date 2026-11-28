@@ -1,0 +1,1049 @@
+/* ===== GRAND 3D CLASSICAL TAMIL NADU TEMPLE LANDING SCENE ===== */
+
+.landing-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  z-index: 100;
+  perspective: 1150px;
+  background: #e69d66;
+}
+
+/* --- 3D Camera Rig --- */
+.scene-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 53%;
+  will-change: transform;
+}
+
+/* Opening cinematic sweep: angled wider landscape overlook -> centered front view facing carpet */
+.camera-intro-sweep {
+  animation: introCameraPan 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introCameraPan {
+  0% {
+    transform: scale(1.1) rotateY(-9deg) rotateX(4deg) translate3d(4.5%, -2.5%, 0);
+  }
+  100% {
+    transform: scale(1) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+/* Smooth carpet glide straight toward & through open carved temple doors */
+.camera-enter-temple {
+  animation: enterTempleGlide 2.55s cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+}
+
+@keyframes enterTempleGlide {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: scale(1.42) translate3d(0, 1.5%, 0);
+  }
+  100% {
+    transform: scale(3.9) translate3d(0, 3.5%, 0);
+  }
+}
+
+/* Warm golden sanctum light veil at the culmination of entering the temple */
+.sanctum-transition-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  background: radial-gradient(circle at 50% 53%, #fff9e2 0%, #f7d97e 45%, #5c1014 100%);
+  opacity: 0;
+}
+
+.is-transitioning .sanctum-transition-veil {
+  animation: goldenVeilBloom 2.55s ease-in forwards;
+}
+
+@keyframes goldenVeilBloom {
+  0%, 58% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Warm, Luminous Dawn Sunrise Sky --- */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #b85d5a 0%,
+    #d67c63 18%,
+    #ea9f6b 36%,
+    #f6c47e 54%,
+    #fde4a6 74%,
+    #fff4d2 100%
+  );
+}
+
+.dawn-sun {
+  position: absolute;
+  bottom: 39%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 560px;
+  height: 40vh;
+  background: radial-gradient(
+    ellipse at center bottom,
+    rgba(255, 250, 215, 0.92) 0%,
+    rgba(255, 214, 125, 0.45) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+/* --- Golden Serial Fairy Lights along Top --- */
+.serial-lights {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  right: -2%;
+  height: 44px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.serial-lights-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.serial-bulb {
+  animation: bulbTwinkle 2.4s ease-in-out infinite;
+}
+
+.serial-bulb--1 { animation-delay: 0.7s; }
+.serial-bulb--2 { animation-delay: 1.4s; }
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 232, 120, 0.95)); }
+  50% { opacity: 0.6; filter: drop-shadow(0 0 2px rgba(255, 224, 112, 0.5)); }
+}
+
+/* --- Soft Atmospheric Landscape Hills --- */
+.hills {
+  position: absolute;
+  bottom: 40%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 1;
+}
+
+.hill {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-1 {
+  left: -14%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(180deg, #9f6d64, #704842);
+  opacity: 0.72;
+}
+
+.hill-2 {
+  right: -14%;
+  width: 62%;
+  height: 86%;
+  background: linear-gradient(180deg, #b37e6c, #7e5246);
+  opacity: 0.68;
+}
+
+.hill-3 {
+  left: 18%;
+  width: 64%;
+  height: 64%;
+  background: linear-gradient(180deg, #c79476, #8d5c49);
+  opacity: 0.62;
+}
+
+/* --- Classical Terracotta-Brick Temple Compound Walls (Madil Suvar) & Brass Urlis --- */
+.temple-wings {
+  position: absolute;
+  bottom: 40.5%;
+  width: 42%;
+  height: 16%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.temple-wings--left {
+  left: -4%;
+}
+
+.temple-wings--right {
+  right: -4%;
+  transform: scaleX(-1);
+}
+
+.wing-wall {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 98%;
+  height: 82%;
+  filter: drop-shadow(0 5px 12px rgba(58, 22, 8, 0.36));
+  z-index: 3;
+}
+
+.wing-urli {
+  position: absolute;
+  bottom: -10px;
+  right: 2%;
+  width: 44px;
+  height: auto;
+  z-index: 6;
+  filter: drop-shadow(0 4px 8px rgba(45, 16, 8, 0.4));
+}
+
+/* --- Warm Sunlit Sandstone Temple Courtyard Plaza --- */
+.courtyard-floor {
+  position: absolute;
+  bottom: 0;
+  left: -8%;
+  right: -8%;
+  height: 41%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(128, 78, 32, 0.14) 0px,
+      rgba(128, 78, 32, 0.14) 1px,
+      transparent 1px,
+      transparent 44px
+    ),
+    linear-gradient(
+      180deg,
+      #e2bf8c 0%,
+      #c99a5f 24%,
+      #9c6b3a 64%,
+      #6b401c 100%
+    );
+  border-top: 2.5px solid #e8c15a;
+  box-shadow: inset 0 10px 24px rgba(110, 62, 20, 0.25);
+  z-index: 3;
+}
+
+/* --- Long 3D Perspective Royal Carpet (Clean Linear Taper) --- */
+.carpet-perspective {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  height: 41%;
+  perspective: 380px;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.carpet-runner {
+  width: 36%;
+  height: 145%;
+  transform-origin: top center;
+  transform: rotateX(52deg);
+  background: linear-gradient(
+    90deg,
+    #b88928 0%,
+    #fbe69e 2.5%,
+    #d4af37 5%,
+    #145c2c 5.5%,
+    #1e7a3c 8.5%,
+    #d4af37 9%,
+    #5e080c 11%,
+    #a1141c 35%,
+    #c21f28 50%,
+    #a1141c 65%,
+    #5e080c 89%,
+    #d4af37 91%,
+    #1e7a3c 91.5%,
+    #145c2c 94.5%,
+    #d4af37 95%,
+    #fbe69e 97.5%,
+    #b88928 100%
+  );
+  box-shadow:
+    0 16px 38px rgba(42, 16, 6, 0.55),
+    inset 0 6px 16px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.carpet-emerald-trim {
+  position: absolute;
+  inset: 0 11.5%;
+  border-left: 1px dashed rgba(247, 220, 132, 0.6);
+  border-right: 1px dashed rgba(247, 220, 132, 0.6);
+}
+
+.carpet-pattern {
+  position: absolute;
+  inset: 0 18%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(247, 220, 132, 0.22) 0px,
+      rgba(247, 220, 132, 0.22) 2px,
+      transparent 2px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(247, 220, 132, 0.1) 0px,
+      rgba(247, 220, 132, 0.1) 6px,
+      transparent 6px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(247, 220, 132, 0.1) 0px,
+      rgba(247, 220, 132, 0.1) 6px,
+      transparent 6px,
+      transparent 16px
+    );
+}
+
+/* --- Luminous Carpet Border Diyas Overlay (Aligned Exactly with Carpet Container) --- */
+.carpet-diyas-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  height: 41%;
+  z-index: 13;
+  pointer-events: none;
+}
+
+.prop-diya {
+  position: absolute;
+  width: 34px;
+  height: 31px;
+  transform: translate(-50%, 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diya-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(32, 6, 4, 0.68));
+}
+
+.diya-glow {
+  position: absolute;
+  width: 58px;
+  height: 44px;
+  top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 228, 125, 0.88) 0%,
+    rgba(255, 162, 34, 0.42) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+/* Placed Inward on Carpet Track so Elephants Stay Unobstructed */
+.diya-l1 { bottom: 86%; left: 38%; transform: translate(-50%, 50%) scale(0.72); }
+.diya-l2 { bottom: 71%; left: 36%; transform: translate(-50%, 50%) scale(0.86); }
+.diya-l3 { bottom: 54%; left: 33%; transform: translate(-50%, 50%) scale(1.0); }
+.diya-l4 { bottom: 39%; left: 29%; transform: translate(-50%, 50%) scale(1.14); }
+
+.diya-r1 { bottom: 86%; left: 62%; transform: translate(-50%, 50%) scale(0.72); }
+.diya-r2 { bottom: 71%; left: 64%; transform: translate(-50%, 50%) scale(0.86); }
+.diya-r3 { bottom: 54%; left: 67%; transform: translate(-50%, 50%) scale(1.0); }
+.diya-r4 { bottom: 39%; left: 71%; transform: translate(-50%, 50%) scale(1.14); }
+
+.deepam-svg-flame {
+  transform-origin: 23px 21px;
+  animation: flameDance 1.6s ease-in-out infinite;
+}
+
+/* --- Grand Classical Decorated Tamil Nadu Temple Mandapam --- */
+.temple-wrapper {
+  position: absolute;
+  bottom: 40.5%;
+  left: 50%;
+  width: min(50vw, 29vh, 236px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+}
+
+.gopuram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: -2px;
+  filter: drop-shadow(0 8px 20px rgba(72, 32, 12, 0.4));
+}
+
+.gopuram-fairy-light {
+  animation: gopuramLightTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes gopuramLightTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+.mandapam-body {
+  position: relative;
+  width: 90%;
+  height: 110px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(220, 165, 95, 0.14) 0px,
+      rgba(220, 165, 95, 0.14) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #7a2618 0%, #52130e 58%, #330806 100%);
+  border-left: 3px solid #dba93b;
+  border-right: 3px solid #dba93b;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow:
+    0 8px 20px rgba(58, 22, 8, 0.48),
+    inset 0 18px 32px rgba(255, 200, 100, 0.16);
+}
+
+.mandapam-crest-svg {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  height: auto;
+  z-index: 12;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(45, 16, 8, 0.45));
+}
+
+.mandapam-steps {
+  position: absolute;
+  bottom: -8px;
+  left: 14%;
+  right: 14%;
+  height: 9px;
+  background: linear-gradient(180deg, #f0c954 0%, #b88218 60%, #633e08 100%);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 4px 10px rgba(45, 16, 8, 0.45);
+  z-index: 9;
+}
+
+.toranam-garland {
+  position: absolute;
+  top: -2px;
+  left: 4%;
+  right: 4%;
+  height: 32px;
+  z-index: 11;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.toranam-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Carved Golden Dravidian Pillars Wrapped in Marigold & Mango-Leaf Garland */
+.mandapam-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, #7d5212 0%, #fae18c 44%, #c99220 76%, #63400a 100%);
+  border-top: 5px solid #f7dc84;
+  border-bottom: 7px solid #e8c15a;
+  z-index: 8;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+}
+
+.pillar-garland-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mandapam-pillar-left { left: 4px; }
+.mandapam-pillar-right { right: 4px; }
+
+.mandapam-lamp {
+  position: absolute;
+  bottom: 1px;
+  width: 19px;
+  height: auto;
+  z-index: 11;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.mandapam-lamp-left { left: 22px; }
+.mandapam-lamp-right { right: 22px; }
+
+.pillar-bell-wrap {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: gentleRotate 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* --- Ornate Twin Carved Rosewood & Brass Sanctum Doors --- */
+.sanctum-doors {
+  width: 60%;
+  height: 86%;
+  display: flex;
+  position: relative;
+  z-index: 10;
+  perspective: 680px;
+  transform-style: preserve-3d;
+  border-top: 6px solid #ecc24b;
+  border-left: 4px solid #b88928;
+  border-right: 4px solid #b88928;
+  background: radial-gradient(circle at 50% 45%, #fffce8 0%, #ffe484 42%, #d4961a 78%, #6e3d00 100%);
+  box-shadow: inset 0 0 24px rgba(255, 224, 120, 0.9);
+}
+
+.sanctum-inner-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateZ(-4px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 252, 225, 0.98) 0%,
+    rgba(255, 215, 102, 0.88) 55%,
+    rgba(218, 140, 20, 0.65) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.9s ease 0.15s;
+  pointer-events: none;
+}
+
+.sanctum-glow {
+  position: absolute;
+  inset: -32px;
+  z-index: 2;
+  transform: translateZ(-6px);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 236, 150, 0.95) 0%,
+    rgba(255, 198, 72, 0.45) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 1.1s ease 0.2s;
+  pointer-events: none;
+}
+
+.doors-open .sanctum-inner-light,
+.doors-open .sanctum-glow {
+  opacity: 1;
+}
+
+.sanctum-door {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  z-index: 5;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  transition: transform 1.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+.door-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sanctum-door-left {
+  transform-origin: left center;
+  border-right: 1px solid #fce89a;
+}
+
+.sanctum-door-right {
+  transform-origin: right center;
+  border-left: 1px solid #fce89a;
+}
+
+.doors-open .sanctum-door-left {
+  transform: rotateY(-108deg);
+}
+
+.doors-open .sanctum-door-right {
+  transform: rotateY(108deg);
+}
+
+/* --- Auspicious Kalasams beside Temple --- */
+.prop-kalasam {
+  position: absolute;
+  bottom: 38.5%;
+  width: 28px;
+  height: auto;
+  z-index: 8;
+  filter: drop-shadow(0 3px 6px rgba(45, 16, 8, 0.45));
+}
+
+.prop-kalasam-left { left: 23%; }
+.prop-kalasam-right { right: 23%; }
+
+/* --- Grand Royal Temple Elephants (Noticeably Larger Relative to Surrounding Crowd!) --- */
+.prop-elephant {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 7px 12px rgba(45, 16, 8, 0.48));
+}
+
+.prop-elephant-t1 { bottom: 35%; width: 86px; z-index: 6; }
+.prop-elephant-left-1 { left: 14.5%; }
+.prop-elephant-right-1 { right: 14.5%; transform: scaleX(-1); }
+
+.prop-elephant-t2 { bottom: 29.5%; width: 118px; z-index: 8; }
+.prop-elephant-left-2 { left: 5.5%; }
+.prop-elephant-right-2 { right: 5.5%; transform: scaleX(-1); }
+
+.prop-elephant-t3 { bottom: 22.5%; width: 154px; z-index: 10; }
+.prop-elephant-left-3 { left: -2.5%; }
+.prop-elephant-right-3 { right: -2.5%; transform: scaleX(-1); }
+
+.prop-elephant-t4 { bottom: 14.5%; width: 192px; z-index: 12; }
+.prop-elephant-left-4 { left: -10%; }
+.prop-elephant-right-4 { right: -10%; transform: scaleX(-1); }
+
+/* --- Festive Celebration Wedding Crowd & Musicians Surrounding Elephants --- */
+.crowd-bg {
+  position: absolute;
+  bottom: 39.8%;
+  height: 32px;
+  width: auto;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(45, 16, 8, 0.3));
+}
+
+.crowd-bg-left { left: 1%; }
+.crowd-bg-right { right: 1%; transform: scaleX(-1); }
+
+.prop-person {
+  position: absolute;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(45, 16, 8, 0.38));
+}
+
+.celebration-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: joySway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes joySway {
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+.prop-parasol-t1-l,
+.prop-parasol-t1-r {
+  bottom: 35.5%;
+  height: 41px;
+  z-index: 5;
+}
+.prop-parasol-t1-l { left: 26%; }
+.prop-parasol-t1-r { right: 26%; transform: scaleX(-1); }
+
+.prop-musicians-t2-l {
+  bottom: 29.8%;
+  left: 0.5%;
+  height: 42px;
+  z-index: 7;
+}
+.prop-ladies-t2-r {
+  bottom: 29.8%;
+  right: 0.5%;
+  height: 42px;
+  z-index: 7;
+  transform: scaleX(-1);
+}
+
+.prop-parasol-t3-l,
+.prop-parasol-t3-r {
+  bottom: 25%;
+  height: 68px;
+  z-index: 9;
+}
+.prop-parasol-t3-l { left: 18%; }
+.prop-parasol-t3-r { right: 18%; transform: scaleX(-1); }
+
+.prop-ladies-t3-l {
+  bottom: 24.5%;
+  left: 19.5%;
+  height: 50px;
+  z-index: 11;
+}
+.prop-musicians-t3-r {
+  bottom: 24.5%;
+  right: 19.5%;
+  height: 50px;
+  z-index: 11;
+  transform: scaleX(-1);
+}
+
+/* --- Birds & Sparkles --- */
+.bird {
+  position: absolute;
+  z-index: 7;
+  color: rgba(74, 24, 24, 0.65);
+  font-size: 16px;
+  animation: flyBird linear infinite;
+}
+
+.bird-1 { top: 11%; animation-duration: 16s; }
+.bird-2 { top: 8%; animation-duration: 21s; animation-delay: 4s; }
+.bird-3 { top: 15%; animation-duration: 19s; animation-delay: 8s; }
+
+@keyframes flyBird {
+  0% { left: -6%; }
+  100% { left: 106%; }
+}
+
+.sparkle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.sparkle-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff6cc;
+  border-radius: 50%;
+  animation: sparkle 2.4s ease-in-out infinite;
+  box-shadow: 0 0 8px #ffe484;
+}
+
+.particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 14;
+}
+
+/* --- Bottom Panel --- */
+.landing-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(54, 12, 12, 0.72) 28%,
+    rgba(36, 6, 8, 0.94) 100%
+  );
+  text-align: center;
+  animation: panelReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.is-transitioning .landing-panel {
+  opacity: 0 !important;
+  transform: translateY(24px) !important;
+  pointer-events: none;
+}
+
+.landing-telugu {
+  font-family: var(--font-telugu);
+  font-size: 0.98rem;
+  color: var(--gold-light);
+  margin-bottom: 2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.landing-couple {
+  font-family: 'Playfair Display SC', var(--font-heading);
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 2px 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.landing-date {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--gold-pale);
+  letter-spacing: 5px;
+  margin-bottom: 12px;
+}
+
+.landing-enter-btn {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #2b0709;
+  padding: 13px 28px;
+  min-height: 48px;
+  border-radius: 6px;
+  border: 1.5px solid #fff2b2;
+  background: linear-gradient(180deg, #fce89a 0%, #d4af37 52%, #a67c1e 100%);
+  box-shadow:
+    0 5px 0 #6e4e0c,
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.landing-enter-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.landing-enter-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #6e4e0c,
+    0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* --- Tablet & Desktop Wider Landscape Scaling --- */
+@media (min-width: 768px) {
+  .temple-wings {
+    width: 44%;
+    height: 19%;
+  }
+
+  .temple-wings--left { left: -2%; }
+  .temple-wings--right { right: -2%; }
+
+  .wing-urli {
+    width: 66px;
+    right: 12%;
+  }
+
+  .temple-wrapper {
+    width: min(285px, 30vh);
+  }
+
+  .mandapam-body {
+    height: 140px;
+  }
+
+  .mandapam-lamp {
+    width: 24px;
+    left: 24px;
+  }
+  .mandapam-lamp-right {
+    left: auto;
+    right: 24px;
+  }
+
+  .prop-kalasam {
+    width: 38px;
+    bottom: 38%;
+  }
+
+  .prop-kalasam-left { left: 34%; }
+  .prop-kalasam-right { right: 34%; }
+
+  .prop-diya {
+    width: 40px;
+    height: 36px;
+  }
+
+  .crowd-bg {
+    height: 44px;
+    bottom: 39.8%;
+  }
+  .crowd-bg-left { left: 7%; }
+  .crowd-bg-right { right: 7%; }
+
+  .prop-elephant-t1 { bottom: 35%; width: 126px; }
+  .prop-elephant-left-1 { left: 24.5%; }
+  .prop-elephant-right-1 { right: 24.5%; }
+
+  .prop-elephant-t2 { bottom: 29.5%; width: 168px; }
+  .prop-elephant-left-2 { left: 16%; }
+  .prop-elephant-right-2 { right: 16%; }
+
+  .prop-elephant-t3 { bottom: 22.5%; width: 220px; }
+  .prop-elephant-left-3 { left: 6.5%; }
+  .prop-elephant-right-3 { right: 6.5%; }
+
+  .prop-elephant-t4 { bottom: 14.5%; width: 274px; }
+  .prop-elephant-left-4 { left: -3.5%; }
+  .prop-elephant-right-4 { right: -3.5%; }
+
+  .prop-parasol-t1-l,
+  .prop-parasol-t1-r {
+    bottom: 35.5%;
+    height: 58px;
+  }
+  .prop-parasol-t1-l { left: 34.5%; }
+  .prop-parasol-t1-r { right: 34.5%; }
+
+  .prop-musicians-t2-l {
+    bottom: 29.5%;
+    left: 9.5%;
+    height: 60px;
+  }
+  .prop-ladies-t2-r {
+    bottom: 29.5%;
+    right: 9.5%;
+    height: 60px;
+  }
+
+  .prop-parasol-t3-l,
+  .prop-parasol-t3-r {
+    bottom: 25%;
+    height: 98px;
+  }
+  .prop-parasol-t3-l { left: 25.5%; }
+  .prop-parasol-t3-r { right: 25.5%; }
+
+  .prop-ladies-t3-l {
+    bottom: 24.5%;
+    left: 28%;
+    height: 74px;
+  }
+  .prop-musicians-t3-r {
+    bottom: 24.5%;
+    right: 28%;
+    height: 74px;
+  }
+
+  .landing-telugu { font-size: 1.25rem; }
+  .landing-couple { font-size: 2.85rem; letter-spacing: 5px; }
+  .landing-date { font-size: 1.15rem; }
+}
+
+@media (max-height: 680px) and (max-width: 480px) {
+  .temple-wrapper {
+    width: min(46vw, 27vh);
+  }
+
+  .mandapam-body {
+    height: 96px;
+  }
+
+  .prop-kalasam {
+    width: 24px;
+  }
+
+  .crowd-bg { height: 26px; }
+  .prop-elephant-t1 { width: 76px; }
+  .prop-elephant-t2 { width: 102px; }
+  .prop-elephant-t3 { width: 132px; }
+  .prop-elephant-t4 { width: 162px; bottom: 16%; }
+
+  .prop-parasol-t1-l,
+  .prop-parasol-t1-r { height: 35px; }
+  .prop-musicians-t2-l,
+  .prop-ladies-t2-r { height: 36px; }
+  .prop-parasol-t3-l,
+  .prop-parasol-t3-r { height: 58px; }
+  .prop-ladies-t3-l,
+  .prop-musicians-t3-r { height: 44px; bottom: 25%; }
+
+  .landing-panel {
+    padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .landing-couple {
+    font-size: 1.7rem;
+  }
+
+  .landing-date {
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-intro-sweep,
+  .bird,
+  .sparkle-dot,
+  .serial-bulb,
+  .gopuram-fairy-light,
+  .celebration-sway,
+  .deepam-svg-flame,
+  .pillar-bell-wrap,
+  .landing-panel,
+  .landing-enter-btn {
+    animation: none;
+  }
+
+  .camera-enter-temple {
+    animation-duration: 0.55s;
+  }
+
+  .is-transitioning .sanctum-transition-veil {
+    animation-duration: 0.55s;
+  }
+
+  .sanctum-door {
+    transition-duration: 0.35s;
+  }
+}
