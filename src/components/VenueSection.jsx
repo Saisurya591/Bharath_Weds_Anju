@@ -74,7 +74,7 @@ function generateICS({ summary, location, dtStart, dtEnd }) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//BharatAnjuWedding//EN',
+    'PRODID:-//BharathAnjuWedding//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VTIMEZONE',
     'TZID:Asia/Kolkata',
@@ -91,7 +91,7 @@ function generateICS({ summary, location, dtStart, dtEnd }) {
     `SUMMARY:${summary}`,
     `LOCATION:${location}`,
     `DESCRIPTION:${summary}`,
-    `UID:${summary.replace(/\s/g, '').toLowerCase()}@bharatanjuwedding`,
+    `UID:${summary.replace(/\s/g, '').toLowerCase()}@bharathanjuwedding`,
     'STATUS:CONFIRMED',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -113,7 +113,7 @@ function downloadICS(icsContent, filename) {
 
 const weddingICS = () =>
   generateICS({
-    summary: 'Bharat & Anju Wedding Ceremony',
+    summary: 'Bharath & Anju Wedding Ceremony',
     location: 'Sunrise Convention, Arasavilli, Srikakulam',
     dtStart: '20261219T043800',
     dtEnd: '20261219T060000',
@@ -121,7 +121,7 @@ const weddingICS = () =>
 
 const receptionICS = () =>
   generateICS({
-    summary: 'Bharat & Anju Reception',
+    summary: 'Bharath & Anju Reception',
     location: 'Vijay Function Hall, Bypass, Ramachandrapuram',
     dtStart: '20261222T120000',
     dtEnd: '20261222T160000',
@@ -171,7 +171,7 @@ export default function VenueSection() {
                 <button
                   type="button"
                   className="btn btn--royal-maroon"
-                  onClick={() => downloadICS(weddingICS(), 'bharat-anju-wedding.ics')}
+                  onClick={() => downloadICS(weddingICS(), 'bharath-anju-wedding.ics')}
                 >
                   <CalendarIcon /> Add to Calendar
                 </button>
@@ -216,7 +216,7 @@ export default function VenueSection() {
                 <button
                   type="button"
                   className="btn btn--royal-maroon"
-                  onClick={() => downloadICS(receptionICS(), 'bharat-anju-reception.ics')}
+                  onClick={() => downloadICS(receptionICS(), 'bharath-anju-reception.ics')}
                 >
                   <CalendarIcon /> Add to Calendar
                 </button>

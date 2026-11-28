@@ -370,16 +370,20 @@
   pointer-events: none;
 }
 
-/* Placed Inward on Carpet Track so Elephants Stay Unobstructed */
-.diya-l1 { bottom: 86%; left: 38%; transform: translate(-50%, 50%) scale(0.72); }
-.diya-l2 { bottom: 71%; left: 36%; transform: translate(-50%, 50%) scale(0.86); }
-.diya-l3 { bottom: 54%; left: 33%; transform: translate(-50%, 50%) scale(1.0); }
-.diya-l4 { bottom: 39%; left: 29%; transform: translate(-50%, 50%) scale(1.14); }
+/* 6-Pair Luminous Diya Series Moved Backward Above Telugu Text & Clear of Elephants */
+.diya-l1 { bottom: 94%; left: 38.8%; transform: translate(-50%, 50%) scale(0.52); }
+.diya-l2 { bottom: 87%; left: 37.8%; transform: translate(-50%, 50%) scale(0.58); }
+.diya-l3 { bottom: 80%; left: 36.6%; transform: translate(-50%, 50%) scale(0.65); }
+.diya-l4 { bottom: 73%; left: 35.3%; transform: translate(-50%, 50%) scale(0.72); }
+.diya-l5 { bottom: 66%; left: 33.9%; transform: translate(-50%, 50%) scale(0.79); }
+.diya-l6 { bottom: 59%; left: 32.4%; transform: translate(-50%, 50%) scale(0.86); }
 
-.diya-r1 { bottom: 86%; left: 62%; transform: translate(-50%, 50%) scale(0.72); }
-.diya-r2 { bottom: 71%; left: 64%; transform: translate(-50%, 50%) scale(0.86); }
-.diya-r3 { bottom: 54%; left: 67%; transform: translate(-50%, 50%) scale(1.0); }
-.diya-r4 { bottom: 39%; left: 71%; transform: translate(-50%, 50%) scale(1.14); }
+.diya-r1 { bottom: 94%; left: 61.2%; transform: translate(-50%, 50%) scale(0.52); }
+.diya-r2 { bottom: 87%; left: 62.2%; transform: translate(-50%, 50%) scale(0.58); }
+.diya-r3 { bottom: 80%; left: 63.4%; transform: translate(-50%, 50%) scale(0.65); }
+.diya-r4 { bottom: 73%; left: 64.7%; transform: translate(-50%, 50%) scale(0.72); }
+.diya-r5 { bottom: 66%; left: 66.1%; transform: translate(-50%, 50%) scale(0.79); }
+.diya-r6 { bottom: 59%; left: 67.6%; transform: translate(-50%, 50%) scale(0.86); }
 
 .deepam-svg-flame {
   transform-origin: 23px 21px;
@@ -1007,6 +1011,11 @@
   .prop-parasol-t3-r { height: 58px; }
   .prop-ladies-t3-l,
   .prop-musicians-t3-r { height: 44px; bottom: 25%; }
+
+  .diya-l5 { bottom: 68%; left: 34.4%; transform: translate(-50%, 50%) scale(0.74); }
+  .diya-l6 { bottom: 62%; left: 33.1%; transform: translate(-50%, 50%) scale(0.8); }
+  .diya-r5 { bottom: 68%; left: 65.6%; transform: translate(-50%, 50%) scale(0.74); }
+  .diya-r6 { bottom: 62%; left: 66.9%; transform: translate(-50%, 50%) scale(0.8); }
 
   .landing-panel {
     padding: 12px 14px max(14px, env(safe-area-inset-bottom));

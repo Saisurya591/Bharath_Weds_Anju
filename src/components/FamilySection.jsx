@@ -98,7 +98,7 @@ export default function FamilySection() {
         {/* Groom Ornate Arch */}
         <OrnateArchFrame idPrefix="arch-groom">
           <span className="family__role">The Groom</span>
-          <h3 className="family__name">BHARAT</h3>
+          <h3 className="family__name">BHARATH</h3>
           <p className="family__parents">
             Beloved second son of<br />
             <strong>Sri Yedida Venkata Rao (Chitti Babu)</strong><br />

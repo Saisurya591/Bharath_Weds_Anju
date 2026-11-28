@@ -1,7 +1,7 @@
 export default function Footer() {
   const shareData = {
-    title: 'Bharat & Anju Wedding Invitation',
-    text: "You're invited to the wedding of Bharat & Anju! 18 Dec 2026 at Sunrise Convention, Arasavilli, Srikakulam.",
+    title: 'Bharath & Anju Wedding Invitation',
+    text: "You're invited to the wedding of Bharath & Anju! 18 Dec 2026 at Sunrise Convention, Arasavilli, Srikakulam.",
     url: typeof window !== 'undefined' ? window.location.href : '',
   }
 
@@ -28,10 +28,10 @@ export default function Footer() {
         Your blessings are the light of our wedding
       </p>
 
-      <p className="footer__couple">With love, BHARAT &amp; ANJU</p>
+      <p className="footer__couple">With love, BHARATH &amp; ANJU</p>
 
       <p className="footer__copy">
-        &copy; {new Date().getFullYear()} Bharat &amp; Anju
+        &copy; {new Date().getFullYear()} Bharath &amp; Anju
       </p>
     </footer>
   )

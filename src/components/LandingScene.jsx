@@ -1115,16 +1115,20 @@ export default function LandingScene({ onEnter, transitioning }) {
           </div>
         </div>
 
-        {/* Glowing Brass & Terracotta Diyas Positioned Directly Along Carpet Borders (Always Visible!) */}
+        {/* Glowing Brass & Terracotta Diya Series Along Carpet Borders (Clear of Telugu Text) */}
         <div className="carpet-diyas-overlay" aria-hidden="true">
           <FloorDiya className="diya-l1" />
           <FloorDiya className="diya-l2" />
           <FloorDiya className="diya-l3" />
           <FloorDiya className="diya-l4" />
+          <FloorDiya className="diya-l5" />
+          <FloorDiya className="diya-l6" />
           <FloorDiya className="diya-r1" />
           <FloorDiya className="diya-r2" />
           <FloorDiya className="diya-r3" />
           <FloorDiya className="diya-r4" />
+          <FloorDiya className="diya-r5" />
+          <FloorDiya className="diya-r6" />
         </div>
 
         {/* Grand Classical Decorated Tamil Nadu Temple Mandapam */}
@@ -1224,7 +1228,7 @@ export default function LandingScene({ onEnter, transitioning }) {
       {/* Bottom Invitation Panel */}
       <div className="landing-panel">
         <p className="landing-telugu">వివాహ మహోత్సవ ఆహ్వానం</p>
-        <h1 className="landing-couple gold-foil">Bharat &amp; Anju</h1>
+        <h1 className="landing-couple gold-foil">Bharath &amp; Anju</h1>
         <p className="landing-date">18 · 12 · 2026</p>
         <button
           type="button"

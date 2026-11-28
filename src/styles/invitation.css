@@ -3,25 +3,14 @@
 .invitation-page {
   position: relative;
   min-height: 100vh;
-  background-color: #240507;
+  background-color: #210306;
   animation: fadeIn 0.85s ease-out both;
+  /* Rich Royal Maroon Silk Damask Brocade Backdrop */
   background-image:
-    radial-gradient(ellipse at top center, rgba(212, 175, 55, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse at bottom center, rgba(192, 57, 43, 0.22) 0%, transparent 60%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(212, 175, 55, 0.05) 0px,
-      rgba(212, 175, 55, 0.05) 1px,
-      transparent 1px,
-      transparent 26px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(212, 175, 55, 0.05) 0px,
-      rgba(212, 175, 55, 0.05) 1px,
-      transparent 1px,
-      transparent 26px
-    );
+    radial-gradient(ellipse at top center, rgba(212, 175, 55, 0.24) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom center, rgba(168, 28, 32, 0.26) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M40 6 C48 20 52 30 40 40 C28 30 32 20 40 6 Z'/%3E%3Cpath d='M40 74 C48 60 52 50 40 40 C28 50 32 60 40 74 Z'/%3E%3Cpath d='M6 40 C20 32 30 28 40 40 C30 52 20 48 6 40 Z'/%3E%3Cpath d='M74 40 C60 32 50 28 40 40 C50 52 60 48 74 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%23d4af37' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='80' cy='0' r='10'/%3E%3Ccircle cx='0' cy='80' r='10'/%3E%3Ccircle cx='80' cy='80' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 80px 80px;
   color: var(--ivory);
   padding: var(--space-lg) 12px var(--space-2xl);
   overflow-x: hidden;
@@ -37,20 +26,27 @@
   z-index: 30;
 }
 
-/* --- Section Container Card with Depth & Scroll Reveal --- */
+/* --- Section Container Card: Tactile Handmade Ivory-Gold Parchment & Royal Jacquard Weave --- */
 .invitation-page .section {
   position: relative;
   z-index: 10;
-  background: linear-gradient(175deg, #fff9ea 0%, #f9ebd0 52%, #f1dab0 100%);
+  background-color: #f8e8c6;
+  background-image:
+    radial-gradient(ellipse at center, rgba(255, 251, 238, 0.72) 0%, rgba(247, 229, 192, 0.38) 58%, rgba(214, 174, 108, 0.42) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b58322' stroke-opacity='0.085' stroke-width='0.75'%3E%3Cpath d='M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='18' stroke-dasharray='2 3'/%3E%3Cpath d='M0 0 L64 64 M64 0 L0 64' stroke-opacity='0.035'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(168, 122, 46, 0.03) 0px, rgba(168, 122, 46, 0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(168, 122, 46, 0.03) 0px, rgba(168, 122, 46, 0.03) 1px, transparent 1px, transparent 4px);
+  background-size: cover, 64px 64px, auto, auto;
   border: 2.5px solid #d4af37;
   border-radius: 16px;
   margin-bottom: var(--space-2xl);
   padding: 58px var(--space-md) var(--space-xl);
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.55),
-    0 6px 16px rgba(74, 14, 14, 0.35),
-    inset 0 0 0 4px #fff8e6,
-    inset 0 0 0 6px rgba(184, 148, 46, 0.6);
+    0 22px 48px rgba(0, 0, 0, 0.58),
+    0 8px 18px rgba(74, 14, 14, 0.35),
+    inset 0 0 0 5px #fff7e2,
+    inset 0 0 0 7px rgba(184, 140, 38, 0.72),
+    inset 0 0 36px rgba(164, 108, 36, 0.16);
   color: var(--maroon-deep);
   opacity: 0;
   transform: translateY(38px) scale(0.96);
@@ -149,6 +145,46 @@
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.welcome-section > :not(.section-garland):not(.welcome__inner-frame):not(.welcome__bg-mandala) {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome__inner-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(184, 134, 24, 0.35);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.welcome__corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #b88618;
+  border-style: solid;
+  opacity: 0.72;
+}
+
+.welcome__corner--tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+.welcome__corner--tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+.welcome__corner--bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+.welcome__corner--br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+.welcome__bg-mandala {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 390px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.36;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .welcome__invocation {
@@ -587,74 +623,192 @@
   margin-bottom: 14px;
 }
 
-/* ===== SECTION 4: PRE-WEDDING EVENTS ===== */
+/* ===== SECTION 4: PRE-WEDDING EVENTS (Golden Pillar Plaque & Seal Timeline) ===== */
 .prewedding__cards {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
-.prewedding__card-title {
-  font-family: 'Playfair Display SC', var(--font-heading);
-  font-size: 1.28rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  color: var(--maroon-deep);
+.ceremony-plaque {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #fffcf2 0%, #f8e5bd 58%, #edd095 100%);
+  border-left: 4px double #b88618;
+  border-right: 4px double #b88618;
+  box-shadow:
+    0 12px 26px rgba(58, 12, 8, 0.24),
+    inset 0 0 28px rgba(196, 144, 38, 0.16);
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ceremony-plaque:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 32px rgba(58, 12, 8, 0.3),
+    inset 0 0 28px rgba(196, 144, 38, 0.22);
+}
+
+.ceremony-plaque__molding {
+  height: 9px;
+  background: linear-gradient(90deg, #6e4508 0%, #d4af37 22%, #fff3b0 50%, #d4af37 78%, #6e4508 100%);
+  border-top: 1px solid #fff7c8;
+  border-bottom: 1px solid #593506;
+}
+
+.ceremony-plaque__inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+.ceremony-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  padding: var(--space-md) var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6b0810 0%, #991b22 52%, #59070d 100%);
+  border: 1.5px solid #e6c25a;
+  box-shadow:
+    0 6px 14px rgba(42, 6, 8, 0.28),
+    inset 0 0 0 3px rgba(255, 232, 148, 0.18);
 }
 
-.prewedding__card-title .telugu {
+.ceremony-banner__crest {
+  margin-bottom: 4px;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.ceremony-banner__side {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fce89a;
+  margin-bottom: 4px;
+}
+
+.ceremony-banner__title {
+  font-family: 'Playfair Display SC', var(--font-heading);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff7e0;
+}
+
+.ceremony-banner__title .telugu {
   font-family: var(--font-telugu);
-  color: #8b1a1a;
+  color: #f7dc84;
 }
 
-.prewedding__rule {
-  width: 72%;
-  max-width: 210px;
-  height: 1.5px;
-  margin: var(--space-sm) auto var(--space-md);
+.ceremony-timeline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-xs) 0;
+}
+
+.ceremony-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ceremony-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 18px;
+}
+
+.ceremony-connector__line {
+  flex: 1;
+  height: 1px;
   background: linear-gradient(90deg, transparent, #c79a2b, transparent);
 }
 
-.prewedding__timeline {
-  width: 100%;
+.ceremony-connector__lotus {
+  color: #9e1b22;
+  font-size: 0.9rem;
+}
+
+.ceremony-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, 0.72);
+  border: 1px solid rgba(184, 134, 24, 0.38);
+}
+
+.ceremony-seal {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  margin-bottom: auto;
+  justify-content: center;
+  background: linear-gradient(155deg, #fbe69e 0%, #d4af37 58%, #946610 100%);
+  border: 2px solid #6b0810;
+  box-shadow:
+    0 4px 10px rgba(74, 14, 14, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #36070a;
 }
 
-.prewedding__item {
+.ceremony-seal__day {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ceremony-seal__month {
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.ceremony-details {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 6px 12px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
 }
 
-.prewedding__event-name {
+.ceremony-details__name {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: 1.4px;
+  font-size: 0.98rem;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #8b1218;
+  color: #7d0f16;
 }
 
-.prewedding__event-date {
+.ceremony-details__full-date {
   font-family: var(--font-body);
-  font-size: 1.22rem;
+  font-size: 1.12rem;
   font-style: italic;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--maroon-deep);
-}
-
-.prewedding__sep {
-  color: #b8861b;
-  font-size: 0.85rem;
-  line-height: 1;
 }
 
 /* ===== SECTION 5: VENUE ===== */
@@ -810,17 +964,29 @@
 }
 
 .nearby__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
   background: linear-gradient(145deg, #fffaf0, #f5e6c8);
-  border: 1.5px solid rgba(184, 148, 46, 0.6);
+  border: 1.5px solid rgba(184, 148, 46, 0.65);
   border-radius: 10px;
   padding: var(--space-lg) var(--space-md);
   text-align: center;
   box-shadow: 0 6px 14px rgba(74, 14, 14, 0.14);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.nearby__card:hover {
+.nearby__card:hover,
+.nearby__card:focus-visible {
   transform: translateY(-3px);
+  border-color: #a87616;
+  box-shadow: 0 10px 20px rgba(74, 14, 14, 0.22);
+}
+
+.nearby__card:active {
+  transform: translateY(0);
 }
 
 .nearby__emoji {
@@ -842,6 +1008,24 @@
   font-size: 1.02rem;
   color: var(--maroon);
   line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.nearby__map-hint {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8b1218;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(184, 134, 24, 0.45);
 }
 
 /* ===== FOOTER ===== */
