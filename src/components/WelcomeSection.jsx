@@ -220,7 +220,7 @@ function WelcomeMandalaWatermark() {
 
 export default function WelcomeSection() {
   return (
-    <section className="section welcome-section" id="welcome">
+    <section className="section welcome-section visible" id="welcome">
       <SectionGarland />
       <div className="welcome__inner-frame" aria-hidden="true">
         <span className="welcome__corner welcome__corner--tl" />

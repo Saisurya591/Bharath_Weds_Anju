@@ -5,7 +5,6 @@ import InvitationPage from './components/InvitationPage'
 function App() {
   const [entered, setEntered] = useState(false)
   const [transitioning, setTransitioning] = useState(false)
-  const [handoffCover, setHandoffCover] = useState(false)
   const [audioStarted, setAudioStarted] = useState(false)
   const [muted, setMuted] = useState(false)
   const audioRef = useRef(null)
@@ -18,21 +17,13 @@ function App() {
       const p = audio.play()
       if (p && p.catch) p.catch(() => {})
     }
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setAudioStarted(true)
     setTransitioning(true)
-  }, [])
-
-  const handleLandingAnimationEnd = useCallback((event) => {
-    if (event.animationName !== 'enterTempleGlide') return
-
-    setHandoffCover(true)
-    setEntered(true)
-    setTransitioning(false)
-    window.scrollTo(0, 0)
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setHandoffCover(false))
-    })
+    window.setTimeout(() => {
+      setEntered(true)
+      window.scrollTo(0, 0)
+    }, prefersReduced ? 600 : 1900)
   }, [])
 
   const handleToggleAudio = useCallback(() => {
@@ -91,19 +82,9 @@ function App() {
         </button>
       )}
       {!entered && (
-        <LandingScene
-          onEnter={handleEnter}
-          onTransitionComplete={handleLandingAnimationEnd}
-          transitioning={transitioning}
-        />
+        <LandingScene onEnter={handleEnter} transitioning={transitioning} />
       )}
       {entered && <InvitationPage />}
-      {entered && (
-        <div
-          className={`invitation-handoff-cover ${handoffCover ? 'invitation-handoff-cover--visible' : ''}`}
-          aria-hidden="true"
-        />
-      )}
     </div>
   )
 }

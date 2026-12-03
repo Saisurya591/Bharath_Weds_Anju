@@ -821,7 +821,7 @@ function TempleToranam() {
   )
 }
 
-export default function LandingScene({ onEnter, onTransitionComplete, transitioning }) {
+export default function LandingScene({ onEnter, transitioning }) {
   const canvasRef = useRef(null)
   const [parallax, setParallax] = useState({ x: 0, y: 0 })
 
@@ -1057,12 +1057,7 @@ export default function LandingScene({ onEnter, onTransitionComplete, transition
   return (
     <div className={`landing-scene ${transitioning ? 'is-transitioning' : ''}`}>
       {/* 3D Camera Rig */}
-      <div
-        className={`scene-camera ${transitioning ? 'camera-enter-temple' : 'camera-intro-sweep'}`}
-        onAnimationEnd={(event) => {
-          if (event.animationName === 'enterTempleGlide') onTransitionComplete()
-        }}
-      >
+      <div className={`scene-camera ${transitioning ? 'camera-enter-temple' : 'camera-intro-sweep'}`}>
         {/* Warm Luminous Sunrise Sky */}
         <div className="sky">
           <div className="dawn-sun" />
