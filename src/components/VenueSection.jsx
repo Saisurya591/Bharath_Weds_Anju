@@ -31,27 +31,6 @@ function TempleCrestIcon() {
   )
 }
 
-function RoyalLampCrestIcon() {
-  return (
-    <svg className="venue__crest" viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-      <defs>
-        <linearGradient id="crestGold2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff0a8" />
-          <stop offset="50%" stopColor="#d4af37" />
-          <stop offset="100%" stopColor="#7a5610" />
-        </linearGradient>
-      </defs>
-      <circle cx="40" cy="40" r="36" fill="#4a0e0e" stroke="url(#crestGold2)" strokeWidth="2.5" />
-      <circle cx="40" cy="40" r="31" fill="none" stroke="rgba(247, 223, 133, 0.45)" strokeWidth="1" />
-      <path d="M40 15 C44 21, 45 27, 40 31 C35 27, 36 21, 40 15 Z" fill="#ffbe3b" />
-      <path d="M40 20 C42 23, 42 27, 40 29 C38 27, 38 23, 40 20 Z" fill="#fff5bd" />
-      <path d="M24 33 Q40 42 56 33 L50 40 Q40 45 30 40 Z" fill="url(#crestGold2)" />
-      <rect x="37" y="41" width="6" height="17" fill="url(#crestGold2)" />
-      <path d="M27 58 L53 58 L56 63 L24 63 Z" fill="url(#crestGold2)" />
-    </svg>
-  )
-}
-
 function PinIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -74,7 +53,7 @@ function generateICS({ summary, location, dtStart, dtEnd }) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//BharathAnjuWedding//EN',
+    'PRODID:-//AnjuBharathWedding//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VTIMEZONE',
     'TZID:Asia/Kolkata',
@@ -113,18 +92,10 @@ function downloadICS(icsContent, filename) {
 
 const weddingICS = () =>
   generateICS({
-    summary: 'Bharath & Anju Wedding Ceremony',
+    summary: 'Anju & Bharath Wedding Ceremony',
     location: 'Sunrise Convention, Arasavilli, Srikakulam',
     dtStart: '20261219T043800',
     dtEnd: '20261219T060000',
-  })
-
-const receptionICS = () =>
-  generateICS({
-    summary: 'Bharath & Anju Reception',
-    location: 'Vijay Function Hall, Bypass, Ramachandrapuram',
-    dtStart: '20261222T120000',
-    dtEnd: '20261222T160000',
   })
 
 export default function VenueSection() {
@@ -171,7 +142,7 @@ export default function VenueSection() {
                 <button
                   type="button"
                   className="btn btn--royal-maroon"
-                  onClick={() => downloadICS(weddingICS(), 'bharath-anju-wedding.ics')}
+                  onClick={() => downloadICS(weddingICS(), 'anju-bharath-wedding.ics')}
                 >
                   <CalendarIcon /> Add to Calendar
                 </button>
@@ -180,50 +151,6 @@ export default function VenueSection() {
           </div>
         </div>
 
-        {/* Reception Royal Tablet */}
-        <div className="royal-tablet venue__tablet">
-          <div className="royal-tablet__bevel">
-            <RoyalFlourish className="royal-corner royal-corner--tl" />
-            <RoyalFlourish className="royal-corner royal-corner--tr" />
-            <RoyalFlourish className="royal-corner royal-corner--bl" />
-            <RoyalFlourish className="royal-corner royal-corner--br" />
-
-            <div className="royal-tablet__parchment">
-              <RoyalLampCrestIcon />
-              <span className="royal-tablet__tag">Grand Feast</span>
-              <h3 className="venue__card-title">
-                Reception · <span className="telugu">రిసెప్షన్</span>
-              </h3>
-
-              <div className="venue__rule" aria-hidden="true" />
-
-              <p className="venue__date">22 December 2026</p>
-              <p className="venue__time">12 PM onwards</p>
-
-              <div className="venue__rule venue__rule--thin" aria-hidden="true" />
-
-              <p className="venue__location">Vijay Function Hall, Bypass, Ramachandrapuram</p>
-
-              <div className="venue__buttons">
-                <a
-                  href="https://maps.app.goo.gl/4ZYpSXMx5iFLn5Xq5?g_st=aw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--royal-gold"
-                >
-                  <PinIcon /> View Location
-                </a>
-                <button
-                  type="button"
-                  className="btn btn--royal-maroon"
-                  onClick={() => downloadICS(receptionICS(), 'bharath-anju-reception.ics')}
-                >
-                  <CalendarIcon /> Add to Calendar
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div className="ornament-divider" aria-hidden="true"></div>

@@ -1,26 +1,5 @@
 import SectionGarland from './SectionGarland'
 
-function GroomCrest() {
-  return (
-    <svg className="ceremony-banner__crest" viewBox="0 0 72 52" width="46" height="34" aria-hidden="true">
-      <defs>
-        <linearGradient id="pwGoldG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff4b8" />
-          <stop offset="50%" stopColor="#d4af37" />
-          <stop offset="100%" stopColor="#7a5610" />
-        </linearGradient>
-      </defs>
-      <path d="M8 30 Q20 18 30 28" fill="none" stroke="url(#pwGoldG)" strokeWidth="1.6" />
-      <path d="M64 30 Q52 18 42 28" fill="none" stroke="url(#pwGoldG)" strokeWidth="1.6" />
-      <path d="M36 17 C29 12, 26 6, 28 3 C33 6, 35 12, 36 17 Z" fill="#3a8a2b" />
-      <path d="M36 17 C43 12, 46 6, 44 3 C39 6, 37 12, 36 17 Z" fill="#3a8a2b" />
-      <ellipse cx="36" cy="18" rx="6" ry="5.5" fill="#7a3e19" />
-      <path d="M28 22 C21 26, 21 38, 29 42 L43 42 C51 38, 51 26, 44 22 Z" fill="url(#pwGoldG)" />
-      <path d="M26 42 L46 42 L48 47 L24 47 Z" fill="#8c5f0f" stroke="#f7df85" strokeWidth="0.9" />
-    </svg>
-  )
-}
-
 function BrideCrest() {
   return (
     <svg className="ceremony-banner__crest" viewBox="0 0 72 52" width="46" height="34" aria-hidden="true">
@@ -42,7 +21,7 @@ function BrideCrest() {
 }
 
 /* Embossed Scalloped Golden Temple Plaque SVG Border (Distinct Chamfered Octagonal Style) */
-function CeremonyPlaqueCard({ crest, sideLabel, title, teluguTitle, events }) {
+function CeremonyPlaqueCard({ crest, events }) {
   return (
     <article className="ceremony-plaque">
       {/* Ornate Golden Top & Bottom Temple Moldings */}
@@ -52,10 +31,6 @@ function CeremonyPlaqueCard({ crest, sideLabel, title, teluguTitle, events }) {
         {/* Royal Crimson-and-Zari Arched Header Banner */}
         <header className="ceremony-banner">
           {crest}
-          <span className="ceremony-banner__side">{sideLabel}</span>
-          <h3 className="ceremony-banner__title">
-            {title} · <span className="telugu">{teluguTitle}</span>
-          </h3>
         </header>
 
         {/* Two-Stage Brass Seal Procession Timeline */}
@@ -99,23 +74,9 @@ export default function PreWeddingSection() {
 
       <div className="prewedding__cards">
         <CeremonyPlaqueCard
-          crest={<GroomCrest />}
-          sideLabel="Groom's Side"
-          title="Pellikoduku"
-          teluguTitle="పెళ్ళికొడుకు"
-          events={[
-            { day: '16', month: 'DEC', name: 'Pellikoduku', fullDate: 'Wednesday · 16 December 2026' },
-            { day: '17', month: 'DEC', name: 'Haldi Ceremony', fullDate: 'Thursday · 17 December 2026' },
-          ]}
-        />
-
-        <CeremonyPlaqueCard
           crest={<BrideCrest />}
-          sideLabel="Bride's Side"
-          title="Pellikuthuru"
-          teluguTitle="పెళ్ళికూతురు"
           events={[
-            { day: '16', month: 'DEC', name: 'Pellikuthuru', fullDate: 'Wednesday · 16 December 2026' },
+            { day: '16', month: 'DEC', name: 'Pellikuthru', fullDate: 'Wednesday · 16 December 2026' },
             { day: '16', month: 'DEC', name: 'Haldi Ceremony', fullDate: 'Wednesday · 16 December 2026' },
           ]}
         />

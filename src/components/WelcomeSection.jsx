@@ -240,19 +240,19 @@ export default function WelcomeSection() {
       </div>
 
       {/* Centered 3-line Couple Heading */}
-      <h1 className="welcome__heading" aria-label="Bharath & Anju">
-        <span className="welcome__name">BHARATH</span>
+      <h1 className="welcome__heading" aria-label="Anju & Bharath">
+        <span className="welcome__name">ANJU</span>
         <span className="welcome__amp">
           <span className="welcome__amp-line" aria-hidden="true" />
           <span>&amp;</span>
           <span className="welcome__amp-line" aria-hidden="true" />
         </span>
-        <span className="welcome__name">ANJU</span>
+        <span className="welcome__name">BHARATH</span>
       </h1>
 
       {/* Single-line Telugu names */}
       <p className="welcome__telugu-names">
-        చి|| భరత్ కుమార్ 🪷 చి|| ల|| సౌ|| బాలాంజని నవ్య సుకన్యదేవి (అంజు)
+        చి|| ల|| సౌ|| బాలాంజని నవ్య సుకన్యదేవి (అంజు) 🪷 చి|| భరత్ కుమార్
       </p>
 
       {/* Wedding date */}

@@ -95,20 +95,6 @@ export default function FamilySection() {
       </p>
 
       <div className="family__cards">
-        {/* Groom Ornate Arch */}
-        <OrnateArchFrame idPrefix="arch-groom">
-          <span className="family__role">The Groom</span>
-          <h3 className="family__name">BHARATH</h3>
-          <p className="family__parents">
-            Beloved second son of<br />
-            <strong>Sri Yedida Venkata Rao (Chitti Babu)</strong><br />
-            &amp;&nbsp;<strong>Smt. Aruna Kumari</strong>
-          </p>
-        </OrnateArchFrame>
-
-        {/* Ampersand */}
-        <div className="family__amp" aria-hidden="true">&amp;</div>
-
         {/* Bride Ornate Arch */}
         <OrnateArchFrame idPrefix="arch-bride">
           <span className="family__role">The Bride</span>
@@ -117,6 +103,20 @@ export default function FamilySection() {
             Only daughter of<br />
             <strong>Sri Puppala Ammi Raju (Raja)</strong><br />
             &amp;&nbsp;<strong>Smt. Vani Sudha</strong>
+          </p>
+        </OrnateArchFrame>
+
+        {/* Ampersand */}
+        <div className="family__amp" aria-hidden="true">&amp;</div>
+
+        {/* Groom Ornate Arch */}
+        <OrnateArchFrame idPrefix="arch-groom">
+          <span className="family__role">The Groom</span>
+          <h3 className="family__name">BHARATH</h3>
+          <p className="family__parents">
+            Beloved second son of<br />
+            <strong>Sri Yedida Venkata Rao (Chitti Babu)</strong><br />
+            &amp;&nbsp;<strong>Smt. Aruna Kumari</strong>
           </p>
         </OrnateArchFrame>
       </div>

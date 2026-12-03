@@ -1228,7 +1228,7 @@ export default function LandingScene({ onEnter, transitioning }) {
       {/* Bottom Invitation Panel */}
       <div className="landing-panel">
         <p className="landing-telugu">వివాహ మహోత్సవ ఆహ్వానం</p>
-        <h1 className="landing-couple gold-foil">Bharath &amp; Anju</h1>
+        <h1 className="landing-couple gold-foil">Anju &amp; Bharath</h1>
         <p className="landing-date">18 · 12 · 2026</p>
         <button
           type="button"
