@@ -1,7 +1,7 @@
 export default function Footer() {
   const shareData = {
     title: 'Anju & Bharath Wedding Invitation',
-    text: "You're invited to the wedding of Anju & Bharath! 18 Dec 2026 at Sunrise Convention, Arasavilli, Srikakulam.",
+    text: "You're invited to the wedding of Anju & Bharath! 18 Dec 2026 at Sunrise Convention, Arasavilli Road, Srikakulam.",
     url: typeof window !== 'undefined' ? window.location.href : '',
   }
 

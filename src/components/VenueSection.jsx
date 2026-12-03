@@ -49,54 +49,19 @@ function CalendarIcon() {
   )
 }
 
-function generateICS({ summary, location, dtStart, dtEnd }) {
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//AnjuBharathWedding//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VTIMEZONE',
-    'TZID:Asia/Kolkata',
-    'BEGIN:STANDARD',
-    'DTSTART:19700101T000000',
-    'TZOFFSETFROM:+0530',
-    'TZOFFSETTO:+0530',
-    'TZNAME:IST',
-    'END:STANDARD',
-    'END:VTIMEZONE',
-    'BEGIN:VEVENT',
-    `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
-    `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
-    `SUMMARY:${summary}`,
-    `LOCATION:${location}`,
-    `DESCRIPTION:${summary}`,
-    `UID:${summary.replace(/\s/g, '').toLowerCase()}@bharathanjuwedding`,
-    'STATUS:CONFIRMED',
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n')
-  return ics
-}
+const venueAddress = 'Sunrise Convention, Arasavilli Road, Srikakulam'
 
-function downloadICS(icsContent, filename) {
-  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-}
-
-const weddingICS = () =>
-  generateICS({
-    summary: 'Anju & Bharath Wedding Ceremony',
-    location: 'Sunrise Convention, Arasavilli, Srikakulam',
-    dtStart: '20261219T043800',
-    dtEnd: '20261219T060000',
+const weddingCalendarUrl = () => {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Anju & Bharath Wedding Ceremony',
+    dates: '20261219T043800/20261219T060000',
+    details: 'Wedding muhurtham at 04:38 AM. Dinner is on Friday, December 18, 2026 from 7 PM onwards.',
+    location: venueAddress,
+    ctz: 'Asia/Kolkata',
   })
+  return `https://calendar.google.com/calendar/render?${params.toString()}`
+}
 
 export default function VenueSection() {
   return (
@@ -131,24 +96,25 @@ export default function VenueSection() {
 
               <div className="venue__rule venue__rule--thin" aria-hidden="true" />
 
-              <p className="venue__location">Sunrise Convention, Arasavilli, Srikakulam</p>
+              <p className="venue__location">{venueAddress}</p>
 
               <div className="venue__buttons">
                 <a
-                  href="https://maps.app.goo.gl/bgYaWX1FJCEPomQTA?g_st=aw"
+                  href="https://share.google/gUK8QKyB8aXJPf7ho"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--royal-gold"
                 >
                   <PinIcon /> View Location
                 </a>
-                <button
-                  type="button"
+                <a
+                  href={weddingCalendarUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn--royal-maroon"
-                  onClick={() => downloadICS(weddingICS(), 'anju-bharath-wedding.ics')}
                 >
                   <CalendarIcon /> Add to Calendar
-                </button>
+                </a>
               </div>
             </div>
           </div>
