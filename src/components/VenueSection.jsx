@@ -54,9 +54,9 @@ const venueAddress = 'Sunrise Convention, Arasavilli Road, Srikakulam'
 const weddingCalendarUrl = () => {
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: 'Anju & Bharath Wedding Ceremony',
-    dates: '20261219T043800/20261219T060000',
-    details: 'Wedding muhurtham at 04:38 AM. Dinner is on Friday, December 18, 2026 from 7 PM onwards.',
+    text: 'Anju & Bharath Wedding Dinner',
+    dates: '20261218T190000/20261218T210000',
+    details: 'Wedding dinner on Friday, December 18, 2026 from 7 PM onwards.',
     location: venueAddress,
     ctz: 'Asia/Kolkata',
   })
