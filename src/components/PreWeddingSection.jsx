@@ -2,20 +2,28 @@ import SectionGarland from './SectionGarland'
 
 function BrideCrest() {
   return (
-    <svg className="ceremony-banner__crest" viewBox="0 0 72 52" width="46" height="34" aria-hidden="true">
+    <svg className="ceremony-banner__crest" viewBox="0 0 180 88" width="150" height="74" aria-hidden="true">
       <defs>
         <linearGradient id="pwGoldB" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fff4b8" />
           <stop offset="50%" stopColor="#d4af37" />
           <stop offset="100%" stopColor="#7a5610" />
         </linearGradient>
+        <radialGradient id="pwMedallion" cx="50%" cy="35%" r="70%">
+          <stop offset="0%" stopColor="#8e2228" />
+          <stop offset="100%" stopColor="#4a090e" />
+        </radialGradient>
       </defs>
-      <path d="M8 32 Q20 20 28 30" fill="none" stroke="url(#pwGoldB)" strokeWidth="1.6" />
-      <path d="M64 32 Q52 20 44 30" fill="none" stroke="url(#pwGoldB)" strokeWidth="1.6" />
-      <path d="M36 6 C42 16, 42 28, 36 36 C30 28, 30 16, 36 6 Z" fill="#d94e4e" stroke="#f7df85" strokeWidth="1" />
-      <path d="M34 12 C22 14, 18 28, 32 36 C33 28, 34 20, 34 12 Z" fill="#e56b6f" stroke="#f7df85" strokeWidth="0.9" />
-      <path d="M38 12 C50 14, 54 28, 40 36 C39 28, 38 20, 38 12 Z" fill="#e56b6f" stroke="#f7df85" strokeWidth="0.9" />
-      <path d="M22 37 Q36 44 50 37 L46 44 Q36 48 26 44 Z" fill="url(#pwGoldB)" />
+      <path d="M8 48 C28 48 31 31 48 31 C57 31 61 39 68 43 M172 48 C152 48 149 31 132 31 C123 31 119 39 112 43" fill="none" stroke="url(#pwGoldB)" strokeWidth="1.6" />
+      <path d="M12 57 C31 57 38 47 51 47 M168 57 C149 57 142 47 129 47" fill="none" stroke="url(#pwGoldB)" strokeWidth="1" opacity="0.8" />
+      <path d="M20 39 C24 34 29 34 33 39 C29 44 24 44 20 39 Z M160 39 C156 34 151 34 147 39 C151 44 156 44 160 39 Z" fill="url(#pwGoldB)" />
+      <circle cx="90" cy="42" r="31" fill="url(#pwMedallion)" stroke="url(#pwGoldB)" strokeWidth="2.2" />
+      <circle cx="90" cy="42" r="25" fill="none" stroke="#f7df85" strokeOpacity="0.55" strokeWidth="0.8" />
+      <path d="M90 16 C97 26 97 37 90 45 C83 37 83 26 90 16 Z" fill="#d94e4e" stroke="#f7df85" strokeWidth="1" />
+      <path d="M86 24 C76 23 69 31 73 41 C80 41 85 36 86 24 Z M94 24 C104 23 111 31 107 41 C100 41 95 36 94 24 Z" fill="#e56b6f" stroke="#f7df85" strokeWidth="0.9" />
+      <path d="M78 39 C73 47 80 54 90 57 C100 54 107 47 102 39 C98 46 94 48 90 49 C86 48 82 46 78 39 Z" fill="url(#pwGoldB)" />
+      <circle cx="90" cy="42" r="3" fill="#fff4b8" />
+      <path d="M90 8 L92 12 L96 13 L92 14 L90 18 L88 14 L84 13 L88 12 Z M90 66 L92 70 L96 71 L92 72 L90 76 L88 72 L84 71 L88 70 Z" fill="url(#pwGoldB)" />
     </svg>
   )
 }

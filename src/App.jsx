@@ -23,7 +23,7 @@ function App() {
     setTimeout(() => {
       setEntered(true)
       window.scrollTo(0, 0)
-    }, prefersReduced ? 550 : 2550)
+    }, prefersReduced ? 550 : 1350)
   }, [])
 
   const handleToggleAudio = useCallback(() => {
